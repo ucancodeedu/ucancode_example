@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>마케팅 포트폴리오 | 홍길동</title>
+  <meta name="description" content="퍼포먼스 마케터 홍길동 포트폴리오 — 브랜드 성장과 전환 최적화 사례 모음" />
+
+  <!-- 1) 페이지 최초 페인트 전에 테마 적용 (FOUC 방지) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var useDark = saved ? saved === 'dark' : prefersDark;
+        if (useDark) document.documentElement.classList.add('dark');
+      } catch (e) {
+        /* localStorage 접근 실패 시 시스템 선호만 적용 */
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      }
+    })();
+  </script>
+
+  <!-- 2) Tailwind CDN: darkMode를 class로 강제 -->
+  <script>
+    tailwind = { config: { darkMode: 'class' } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 3) 최소 임베드 유틸리티 (@layer utilities) -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .reveal { @apply opacity-0 translate-y-6 transition-all duration-700 ease-out; }
+      .reveal.show { @apply opacity-100 translate-y-0; }
+      .delay-1 { transition-delay: .1s; }
+      .delay-2 { transition-delay: .2s; }
+      .delay-3 { transition-delay: .3s; }
+      .text-gradient { @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-indigo-400 to-emerald-500; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-emerald-600 focus:text-white">본문 바로가기</a>
+
+  <header role="banner" class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-slate-900/60 border-b border-slate-200/60 dark:border-slate-800 transition-colors">
+    <nav aria-label="주요 탐색" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#" class="flex items-center gap-2" aria-label="홈으로">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500 text-white font-bold">H</span>
+          <span class="font-semibold">홍길동</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#about" class="hover:text-emerald-600 dark:hover:text-emerald-400">About</a>
+          <a href="#skills" class="hover:text-emerald-600 dark:hover:text-emerald-400">Skills</a>
+          <a href="#projects" class="hover:text-emerald-600 dark:hover:text-emerald-400">Projects</a>
+          <a href="#testimonials" class="hover:text-emerald-600 dark:hover:text-emerald-400">Testimonials</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#projects" class="hidden sm:inline-flex rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-slate-900">프로젝트 보기</a>
+          <button id="themeToggle" type="button" class="inline-flex items-center justify-center rounded-xl border border-slate-300/60 dark:border-slate-700 bg-white/70 dark:bg-slate-800/50 px-2.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-pressed="false" aria-label="다크 모드 전환">
+            <!-- sun/moon -->
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364-7.364-1.414 1.414M8.05 16.95l-1.414 1.414m0-11.314L8.05 7.05m9.9 9.9-1.414-1.414"/></svg>
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="sr-only">테마 전환</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" role="main">
+    <!-- Hero -->
+    <section id="hero" class="relative overflow-hidden">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28">
+        <div class="grid items-center gap-10 md:grid-cols-2">
+          <div class="reveal">
+            <p class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50/60 dark:bg-emerald-900/20">퍼포먼스 & 브랜딩</p>
+            <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+              <span class="text-gradient">전환을 설계하는 마케터</span>
+            </h1>
+            <p class="mt-6 text-lg text-slate-600 dark:text-slate-300">데이터로 인사이트를 만들고, 제품의 목소리를 고객의 언어로 바꿉니다. 퍼널 최적화와 캠페인 운영을 통해 성장의 반복 가능한 공식을 만듭니다. <!-- 한줄 소개 교체 --></p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#projects" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-slate-900">프로젝트 보기</a>
+              <a href="mailto:hello@example.com" class="inline-flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-400 dark:focus-visible:ring-offset-slate-900">이메일 문의</a>
+            </div>
+            <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">* 포트폴리오와 구체적 성과 요약은 아래에서 확인하실 수 있어요. <!-- 보조 카피 교체 --></p>
+          </div>
+          <div class="reveal delay-2">
+            <div class="relative mx-auto max-w-md">
+              <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=900&q=80" alt="프로필 사진 – 노트북과 커피가 있는 작업 공간" class="rounded-2xl shadow-2xl ring-1 ring-slate-900/10 dark:ring-white/10" />
+              <div class="absolute -bottom-5 -left-5 hidden sm:block rounded-2xl bg-white/80 dark:bg-slate-800/80 p-4 shadow-lg ring-1 ring-slate-900/10 dark:ring-white/10">
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">최근 12개월</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300">ROAS +42%, 구독 전환률 +1.8%p, CAC -23% <!-- 성과 숫자 교체 --></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title" class="py-20 sm:py-24 lg:py-28 bg-white dark:bg-slate-950/30">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-5 reveal">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80" alt="프로필 – 미소 짓는 마케터의 사진" class="rounded-2xl shadow-xl ring-1 ring-slate-900/10 dark:ring-white/10" />
+          </div>
+          <div class="md:col-span-7 reveal delay-2">
+            <h2 id="about-title" class="text-2xl font-bold text-slate-900 dark:text-white">소개</h2>
+            <p class="mt-4 text-slate-600 dark:text-slate-300">스타트업과 중견 기업에서 B2B/B2C 캠페인을 총괄하며 성과 중심의 마케팅을 수행했습니다. 유입–활성–전환–리텐션 전 여정을 설계하고, 데이터 기반 의사결정으로 반복 가능한 성장을 만듭니다. <!-- 자기소개 본문 교체 --></p>
+            <ul class="mt-6 space-y-3 text-slate-700 dark:text-slate-200">
+              <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-emerald-500"></span><span>퍼포먼스 마케팅 집행 및 예산 최적화 <!-- 경력 요약 1 --></span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-emerald-500"></span><span>콘텐츠 전략/브랜딩 캠페인 기획 및 실행 <!-- 경력 요약 2 --></span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-emerald-500"></span><span>CRM/이메일 자동화로 리텐션 향상 <!-- 경력 요약 3 --></span></li>
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs text-slate-700 dark:text-slate-300">근무 형태: 풀타임/프로젝트 <!-- 교체 --></span>
+              <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs text-slate-700 dark:text-slate-300">거점: 서울 · 원격 <!-- 교체 --></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-title" class="py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+          <h2 id="skills-title" class="text-2xl font-bold text-slate-900 dark:text-white">핵심 스킬</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">채널 운영부터 데이터 분석, 카피 라이팅까지 풀스택 역량을 보유하고 있습니다. <!-- 교체 --></p>
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 reveal delay-2">
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Google Ads</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Meta Ads</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">GA4</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">SQL</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">SEO</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">CRM/HubSpot</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">마케팅 자동화</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">A/B 테스트</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">카피라이팅</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">브랜딩</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">노션/슬랙</span>
+          <span class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">프레젠테이션</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title" class="py-20 sm:py-24 lg:py-28 bg-slate-50 dark:bg-slate-950/40">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+          <h2 id="projects-title" class="text-2xl font-bold text-slate-900 dark:text-white">프로젝트 & 성과</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">채널/제품 특성에 맞춘 전략으로 전환 최적화를 이끌었습니다. 아래는 대표 사례입니다. <!-- 교체 --></p>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1 -->
+          <article class="reveal group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-lg dark:border-slate-700 dark:bg-slate-800">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="프로젝트 썸네일 – 대시보드 예시" class="h-44 w-full rounded-xl object-cover" />
+            <div class="mt-4">
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">구독형 SaaS 퍼널 최적화</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">온보딩 이메일 시퀀스와 인앱 메시지 AB 테스트로 활성화율 +18%p. 유료 전환률 +2.1%p. <!-- 교체 --></p>
+              <dl class="mt-3 grid grid-cols-3 gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">기간</dt><dd>3개월</dd></div>
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">예산</dt><dd>₩30M <!-- 교체 --></dd></div>
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">성과</dt><dd>ROAS +38%</dd></div>
+              </dl>
+              <div class="mt-4 flex items-center gap-2">
+                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">이메일</span>
+                <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-medium text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">제품 메시징</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 2 -->
+          <article class="reveal group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-lg dark:border-slate-700 dark:bg-slate-800">
+            <img src="https://images.unsplash.com/photo-1483478550801-ceba5fe50e8e?auto=format&fit=crop&w=1200&q=80" alt="프로젝트 썸네일 – 모바일 광고" class="h-44 w-full rounded-xl object-cover" />
+            <div class="mt-4">
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">이커머스 성수기 캠페인</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">검색/소셜/리타게팅 통합 운영. SKU 단위 크리에이티브 매칭으로 CVR +24%, CAC -19%. <!-- 교체 --></p>
+              <dl class="mt-3 grid grid-cols-3 gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">기간</dt><dd>2개월</dd></div>
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">예산</dt><dd>₩50M <!-- 교체 --></dd></div>
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">성과</dt><dd>매출 +31%</dd></div>
+              </dl>
+              <div class="mt-4 flex items-center gap-2">
+                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">검색광고</span>
+                <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-medium text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">소셜광고</span>
+                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:bg-slate-700 dark:text-slate-200">리타게팅</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 3 -->
+          <article class="reveal group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-lg dark:border-slate-700 dark:bg-slate-800">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="프로젝트 썸네일 – 브랜드 런칭" class="h-44 w-full rounded-xl object-cover" />
+            <div class="mt-4">
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">브랜드 리포지셔닝</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">페르소나/메시지 프레임워크 재정의와 론칭 이벤트 운영. 브랜드 검색량 +55%. <!-- 교체 --></p>
+              <dl class="mt-3 grid grid-cols-3 gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">기간</dt><dd>6주</dd></div>
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">예산</dt><dd>₩20M <!-- 교체 --></dd></div>
+                <div><dt class="font-medium text-slate-700 dark:text-slate-300">성과</dt><dd>인지도 ↑</dd></div>
+              </dl>
+              <div class="mt-4 flex items-center gap-2">
+                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:bg-slate-700 dark:text-slate-200">브랜딩</span>
+                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">PR</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (선택) -->
+    <section id="testimonials" aria-labelledby="testimonials-title" class="py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+          <h2 id="testimonials-title" class="text-2xl font-bold text-slate-900 dark:text-white">추천사</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">함께 일한 동료와 파트너가 전하는 한마디. <!-- 교체 --></p>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <figure class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <blockquote class="text-slate-700 dark:text-slate-200">“데이터와 메시지를 연결하는 능력이 탁월합니다. 매 주 실험이 성과로 이어졌습니다.” <!-- 교체 --></blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&w=300&q=80" alt="고객사 마케팅 리드" class="h-10 w-10 rounded-full object-cover" />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">김OO</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">고객사 마케팅 리드</div>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <blockquote class="text-slate-700 dark:text-slate-200">“브랜드의 방향을 명확히 잡아주었고, 실행까지 빠르게 리드했습니다.” <!-- 교체 --></blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=300&q=80" alt="브랜드 매니저" class="h-10 w-10 rounded-full object-cover" />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">박OO</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">브랜드 매니저</div>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <blockquote class="text-slate-700 dark:text-slate-200">“협업 프로세스가 체계적이라 크로스팀 커뮤니케이션이 수월했습니다.” <!-- 교체 --></blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=300&q=80" alt="프로덕트 매니저" class="h-10 w-10 rounded-full object-cover" />
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">이OO</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">프로덕트 매니저</div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo" class="border-t border-slate-200/70 dark:border-slate-800">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <p class="text-sm text-slate-500 dark:text-slate-400">© <span id="year"></span> 홍길동. 모든 권리 보유.</p>
+        <div class="flex items-center gap-3 text-sm">
+          <a href="#" class="hover:text-emerald-600 dark:hover:text-emerald-400" aria-label="링크드인">LinkedIn</a>
+          <span aria-hidden="true" class="text-slate-300 dark:text-slate-600">·</span>
+          <a href="#" class="hover:text-emerald-600 dark:hover:text-emerald-400" aria-label="노션 포트폴리오">Notion</a>
+          <span aria-hidden="true" class="text-slate-300 dark:text-slate-600">·</span>
+          <a href="mailto:hello@example.com" class="hover:text-emerald-600 dark:hover:text-emerald-400" aria-label="이메일">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 연도
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 다크모드 토글 (호환성 모드: add/remove 사용)
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+      function currentIsDark() {
+        return document.documentElement.classList.contains('dark');
+      }
+      function setPressed(isDark) {
+        if (btn) btn.setAttribute('aria-pressed', String(isDark));
+      }
+      function applyFromStorage() {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'dark') { document.documentElement.classList.add('dark'); }
+          else if (saved === 'light') { document.documentElement.classList.remove('dark'); }
+          else if (prefersDark && prefersDark.matches) { document.documentElement.classList.add('dark'); }
+          else { document.documentElement.classList.remove('dark'); }
+          setPressed(currentIsDark());
+        } catch (e) { /* ignore */ }
+      }
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = !currentIsDark();
+          if (next) document.documentElement.classList.add('dark');
+          else document.documentElement.classList.remove('dark');
+          try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch (e) {}
+          setPressed(next);
+        });
+      }
+
+      // 시스템 선호 변경 감지 (사용자가 저장값을 안 남겼을 때만 반영)
+      if (prefersDark && prefersDark.addEventListener) {
+        prefersDark.addEventListener('change', function () {
+          try { if (!localStorage.getItem('theme')) applyFromStorage(); } catch (e) {}
+        });
+      }
+      applyFromStorage();
+    })();
+
+    // 스크롤 리빌
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
